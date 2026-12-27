@@ -171,3 +171,55 @@ html body .main-content{animation:rxPageEnter .32s var(--rx-motion) both}
  html body .main-content{animation:none!important}
  html body .main-content *,html body .sidebar,html body .topbar{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Login + forgot-password screens: match the same Recountix lavender component language. */
+html body.login-page{
+ min-height:100svh!important;background:
+ radial-gradient(ellipse at 12% 8%,rgba(211,205,255,.62),transparent 42%),
+ radial-gradient(ellipse at 90% 92%,rgba(114,99,225,.16),transparent 42%),
+ linear-gradient(145deg,#f5f4ff 0%,#ecebff 100%)!important;
+ color:var(--rx-ref-ink)!important;font-family:var(--rx-font-family)!important
+}
+html body.login-page .login-wrap{width:min(100%,430px)!important;max-width:430px!important}
+html body.login-page .recountix-login-brand{margin-bottom:20px!important}
+html body.login-page .recountix-login-brand img{max-width:270px!important;max-height:100px!important}
+html body.login-page .card{
+ background:rgba(255,255,255,.94)!important;border:1px solid rgba(255,255,255,.98)!important;
+ border-radius:24px!important;padding:34px 30px 28px!important;
+ box-shadow:0 18px 48px rgba(75,67,165,.14)!important;
+ -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important
+}
+html body.login-page h1.title{font-family:var(--rx-font-family)!important;color:#292744!important;font-size:26px!important;font-weight:750!important;letter-spacing:-.035em!important}
+html body.login-page p.subtitle{color:#81839e!important;font-size:13px!important}
+html body.login-page label{color:#514b79!important;font-family:var(--rx-font-family)!important;font-size:13px!important}
+html body.login-page .field-wrap input{
+ height:46px!important;min-height:46px!important;border:1px solid #e2e0f5!important;
+ border-radius:11px!important;background:#fafaff!important;color:#292744!important;font-size:14px!important
+}
+html body.login-page .field-wrap input:focus{border-color:#8979ef!important;box-shadow:0 0 0 3px rgba(96,70,232,.12)!important;background:#fff!important}
+html body.login-page .field-wrap button.eye-btn{width:34px!important;height:34px!important;border-radius:9px!important}
+html body.login-page .btn-primary{
+ height:44px!important;min-height:44px!important;border:0!important;border-radius:11px!important;
+ background:linear-gradient(135deg,#654bea,#5145cd)!important;color:#fff!important;
+ font-family:var(--rx-font-family)!important;font-size:14px!important;font-weight:650!important;
+ box-shadow:0 8px 18px rgba(89,70,211,.22)!important
+}
+html body.login-page .btn-primary:hover{box-shadow:0 11px 22px rgba(89,70,211,.27)!important;transform:translateY(-1px)}
+html body.login-page .forgot-link{color:#6046e8!important}
+html body.login-page .secure-note,html body.login-page .footer-note{color:#8585a1!important}
+html body.login-page .rx-login-theme{
+ border:1px solid #e6e4f7!important;background:rgba(255,255,255,.9)!important;color:#5145cd!important;
+ border-radius:12px!important;box-shadow:0 5px 16px rgba(75,67,165,.09)!important
+}
+html.rx-dark-shell body.login-page{
+ background:radial-gradient(ellipse at 12% 8%,rgba(96,70,232,.2),transparent 42%),linear-gradient(145deg,#171a2e,#20213b)!important;color:#f1efff!important
+}
+html.rx-dark-shell body.login-page .card{background:#222640!important;border-color:#373b5d!important;box-shadow:0 18px 48px rgba(0,0,0,.28)!important}
+html.rx-dark-shell body.login-page h1.title,html.rx-dark-shell body.login-page label{color:#f1efff!important}
+html.rx-dark-shell body.login-page p.subtitle,html.rx-dark-shell body.login-page .secure-note,html.rx-dark-shell body.login-page .footer-note{color:#b0b1ca!important}
+html.rx-dark-shell body.login-page .field-wrap input{background:#191d33!important;border-color:#414568!important;color:#f1efff!important}
+@media(max-width:760px){
+ html body.login-page{padding:18px!important}
+ html body.login-page .card{padding:28px 20px 24px!important;border-radius:20px!important}
+ html body.login-page .recountix-login-brand img{max-width:230px!important;max-height:84px!important}
+}
