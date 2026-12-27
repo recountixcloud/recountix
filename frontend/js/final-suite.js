@@ -18,50 +18,23 @@ if(/dashboard|customers|recovery|ptp|reports|escalations/i.test(location.pathnam
   once('rxRecoveryComplianceScript','script',{src:'js/recovery-compliance.js?v=command-center-1',defer:'defer'});
 }
 var THEME_KEY='recountix_theme';
+/* Dark/light theme removed — force light soft glass UI only */
 function applyTheme(theme){
-  var dark=theme==='dark';
-  document.documentElement.classList.toggle('rx-dark-shell',dark);
-  document.documentElement.dataset.rxTheme=dark?'dark':'light';
+  document.documentElement.classList.remove('rx-dark-shell');
+  document.documentElement.dataset.rxTheme='light';
   var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content',dark?'#1A2236':'#F3F7F5');
+  if(meta) meta.setAttribute('content','#F0EFFF');
+  try{localStorage.setItem(THEME_KEY,'light');}catch(e){}
   var btn=document.getElementById('rxThemeToggle');
-  if(btn){
-    btn.innerHTML='<span class="rx-theme-choice '+(!dark?'is-active':'')+'"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light</span></span><span class="rx-theme-choice '+(dark?'is-active':'')+'"><i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark</span></span>';
-    btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
-    btn.title=dark?'Switch to light mode':'Switch to dark mode';
-    btn.setAttribute('aria-pressed',String(dark));
-  }
+  if(btn) btn.remove();
 }
-var savedTheme=null;
-try{savedTheme=localStorage.getItem(THEME_KEY);}catch(e){}
-if(savedTheme!=='dark'&&savedTheme!=='light'){
-  savedTheme=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-}
-applyTheme(savedTheme);
-function toggleTheme(){
-  var next=document.documentElement.classList.contains('rx-dark-shell')?'light':'dark';
-  try{localStorage.setItem(THEME_KEY,next);}catch(e){}
-  applyTheme(next);
-}
+function toggleTheme(){ /* disabled */ }
 function installThemeToggle(){
   var existing=document.getElementById('rxThemeToggle');
-  if(existing&&!document.querySelector('.topbar')){ /* toggle placed in the page markup (e.g. login.html) */
-    if(!existing.dataset.rxBound){existing.dataset.rxBound='1';existing.addEventListener('click',toggleTheme);}
-    applyTheme(document.documentElement.classList.contains('rx-dark-shell')?'dark':'light');
-    return;
-  }
-  var topbar=document.querySelector('.topbar');
-  if(!topbar||existing)return;
-  var btn=document.createElement('button');
-  btn.type='button';btn.id='rxThemeToggle';btn.className='rx-theme-toggle';
-  btn.addEventListener('click',function(){
-    var next=document.documentElement.classList.contains('rx-dark-shell')?'light':'dark';
-    try{localStorage.setItem(THEME_KEY,next);}catch(e){}
-    applyTheme(next);
-  });
-  topbar.appendChild(btn);
-  applyTheme(document.documentElement.classList.contains('rx-dark-shell')?'dark':'light');
+  if(existing) existing.remove();
 }
+applyTheme('light');
+
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installThemeToggle,{once:true});
 else installThemeToggle();
 })();
