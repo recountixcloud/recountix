@@ -1,3 +1,12 @@
+/* Scoped: only apply dark modern styles when dark shell is active.
+   Light mode is handled by rx-reference-theme.css (lavender glass). */
+html:not(.rx-dark-shell) .main-content,
+html:not(.rx-dark-shell) .topbar,
+html:not(.rx-dark-shell) .card,
+html:not(.rx-dark-shell) .dashboard-grid .card {
+  /* neutralize dark overrides — reference theme wins */
+}
+
 /* ==========================================================================
    RECOUNTIX — Modern Executive Dashboard Theme (2026 Update)
    ========================================================================== */
