@@ -100,3 +100,74 @@ html.rx-dark-shell body input:not([type=checkbox]):not([type=radio]):not([type=f
  html:not(.rx-dark-shell) body .table-responsive{max-width:100%;overflow-x:auto}
 }
 @media(prefers-reduced-motion:reduce){html body *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ===== Global consistency layer: every module uses the same scale ===== */
+:root{
+ --rx-page-max:1600px;--rx-page-gutter:clamp(16px,2.1vw,32px);
+ --rx-font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+ --rx-body-size:14px;--rx-body-line:1.5;
+ --rx-heading-1:clamp(25px,2vw,30px);--rx-heading-2:20px;--rx-heading-3:16px;
+ --rx-control-h:42px;--rx-button-h:42px;--rx-card-radius:20px;--rx-control-radius:11px;
+ --rx-card-pad:clamp(16px,1.6vw,24px);--rx-section-gap:20px;
+ --rx-motion:cubic-bezier(.22,.61,.36,1);
+}
+html body{font-family:var(--rx-font-family)!important;font-size:var(--rx-body-size)!important;line-height:var(--rx-body-line)!important}
+html body .main-content{
+ width:auto!important;max-width:var(--rx-page-max)!important;min-width:0!important;
+ padding-left:var(--rx-page-gutter)!important;padding-right:var(--rx-page-gutter)!important;
+ margin-right:auto!important
+}
+html body .main-content h1,html body .main-content .page-title{
+ font-family:var(--rx-font-family)!important;font-size:var(--rx-heading-1)!important;
+ line-height:1.25!important;font-weight:750!important;letter-spacing:-.035em!important
+}
+html body .main-content h2{font-family:var(--rx-font-family)!important;font-size:var(--rx-heading-2)!important;line-height:1.35!important;font-weight:650!important}
+html body .main-content h3{font-family:var(--rx-font-family)!important;font-size:var(--rx-heading-3)!important;line-height:1.4!important;font-weight:650!important}
+html body .topbar{min-height:64px!important;padding:12px 20px!important;gap:14px!important}
+html body .main-content .card,html body .main-content .content-box,
+html body .main-content .table-section,html body .main-content .analytics-panel,
+html body .main-content .backup-panel,html body .main-content .settings-card,
+html body .main-content .rx-panel,html body .main-content .rx-mini-card,
+html body .main-content .vo-final-kpi,html body .main-content .vo-today-panel{
+ border-radius:var(--rx-card-radius)!important;padding:var(--rx-card-pad)!important
+}
+html body .main-content .dashboard-grid,html body .main-content .stats-grid,
+html body .main-content .cards-grid{gap:var(--rx-section-gap)!important}
+html body button:not(.menu-toggle):not(.rx-collapse-btn button):not(.icon-btn):not(.btn-icon),
+html body .main-content .btn,html body .main-content .btn-primary,
+html body .main-content .btn-secondary,html body .main-content .add-btn{
+ min-height:var(--rx-button-h);border-radius:var(--rx-control-radius)!important;
+ padding:10px 16px;font-family:var(--rx-font-family)!important;font-size:13px!important;
+ font-weight:650!important;line-height:1.2!important;letter-spacing:0!important
+}
+html body .main-content input:not([type=checkbox]):not([type=radio]):not([type=file]),
+html body .main-content select,html body .main-content textarea{
+ min-height:var(--rx-control-h);border-radius:var(--rx-control-radius)!important;
+ padding:10px 12px!important;font-family:var(--rx-font-family)!important;font-size:14px!important
+}
+html body .main-content table th,html body .main-content table td{font-size:13px!important;line-height:1.45!important}
+html body .main-content table th{font-weight:650!important}
+html body .main-content .section-header,html body .main-content .section-title-row{margin-bottom:16px!important}
+html body .main-content .card,html body .main-content .content-box,
+html body .main-content .table-section,html body .main-content button,
+html body .main-content a,html body .sidebar,html body .topbar{
+ transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease,
+ color .22s ease,transform .22s var(--rx-motion),width .28s var(--rx-motion)!important
+}
+/* Each full-page navigation enters with a short, subtle transition; no white overlay/flash. */
+@keyframes rxPageEnter{from{opacity:0;transform:translate3d(0,9px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+html body .main-content{animation:rxPageEnter .32s var(--rx-motion) both}
+@media(max-width:900px){
+ :root{--rx-page-gutter:18px;--rx-section-gap:14px;--rx-card-pad:16px}
+}
+@media(max-width:640px){
+ :root{--rx-page-gutter:14px;--rx-section-gap:12px;--rx-button-h:44px;--rx-control-h:44px}
+ html body .main-content{padding-top:68px!important}
+ html body .topbar{min-height:56px!important;padding:10px 14px!important}
+ html body .main-content .card,html body .main-content .content-box,
+ html body .main-content .table-section{border-radius:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .main-content{animation:none!important}
+ html body .main-content *,html body .sidebar,html body .topbar{transition:none!important;scroll-behavior:auto!important}
+}
