@@ -1,0 +1,102 @@
+/* Recountix Reference UI — Lavender / white / violet visual system
+   Presentation-only layer. Existing IDs, data attributes, handlers and application logic remain untouched.
+   Loaded after page styles so legacy page-specific CSS cannot fragment the visual language. */
+:root{
+  --rx-ref-bg:#f0efff;--rx-ref-surface:#fff;--rx-ref-ink:#20233a;--rx-ref-muted:#78809a;
+  --rx-ref-border:#e7e7f5;--rx-ref-violet:#6046e8;--rx-ref-indigo:#5145cd;
+  --rx-ref-cyan:#55b8d2;--rx-ref-green:#20b88a;--rx-ref-shadow:0 14px 34px rgba(75,67,165,.12);
+  --rx-ref-radius:22px;
+}
+html:not(.rx-dark-shell) body{background:var(--rx-ref-bg)!important;color:var(--rx-ref-ink)!important}
+html:not(.rx-dark-shell) body .main-content{
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.92),transparent 56%),linear-gradient(145deg,#f5f4ff 0%,#ecebff 100%)!important;
+ color:var(--rx-ref-ink)!important;min-height:100vh
+}
+html:not(.rx-dark-shell) body .topbar{
+ background:rgba(255,255,255,.76)!important;border:1px solid rgba(255,255,255,.96)!important;
+ border-radius:20px!important;box-shadow:0 8px 26px rgba(76,70,158,.08)!important;
+ -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+ padding:18px 22px!important;margin-bottom:22px!important
+}
+html:not(.rx-dark-shell) .page-title,html:not(.rx-dark-shell) .topbar h1{color:#252744!important;font-family:Inter,system-ui,sans-serif!important;font-weight:750!important;letter-spacing:-.035em!important}
+html:not(.rx-dark-shell) .page-subtitle,html:not(.rx-dark-shell) .topbar p{color:#8589a4!important}
+html:not(.rx-dark-shell) .sidebar{
+ background:rgba(255,255,255,.86)!important;border:1px solid rgba(255,255,255,.95)!important;
+ box-shadow:8px 0 32px rgba(74,66,157,.08)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important
+}
+html:not(.rx-dark-shell) .sidebar .logo h2{color:#5145cd!important}
+html:not(.rx-dark-shell) .sidebar .logo p{color:#8b8eaa!important}
+html:not(.rx-dark-shell) .sidebar .menu a{color:#656b87!important;border-radius:13px!important;transition:background .2s ease,color .2s ease,transform .2s ease!important}
+html:not(.rx-dark-shell) .sidebar .menu a:hover,html:not(.rx-dark-shell) .sidebar .menu a.active{
+ background:linear-gradient(100deg,#eeeaff,#f6f4ff)!important;color:#5542d6!important
+}
+html:not(.rx-dark-shell) .sidebar .menu a.active i{color:#6046e8!important}
+html:not(.rx-dark-shell) body .card,html:not(.rx-dark-shell) body .rx-mini-card,
+html:not(.rx-dark-shell) body .rx-risk-panel,html:not(.rx-dark-shell) body .rx-command-panel,
+html:not(.rx-dark-shell) body .table-section,html:not(.rx-dark-shell) body .content-box,
+html:not(.rx-dark-shell) body .analytics-panel,html:not(.rx-dark-shell) body .backup-panel,
+html:not(.rx-dark-shell) body .vo-final-kpi,html:not(.rx-dark-shell) body .vo-today-panel,
+html:not(.rx-dark-shell) body .rx-panel,html:not(.rx-dark-shell) body .settings-card{
+ background:#fff!important;color:var(--rx-ref-ink)!important;border:1px solid rgba(226,226,245,.92)!important;
+ border-radius:var(--rx-ref-radius)!important;box-shadow:var(--rx-ref-shadow)!important
+}
+html:not(.rx-dark-shell) body .card h1,html:not(.rx-dark-shell) body .card h2,
+html:not(.rx-dark-shell) body .card h3,html:not(.rx-dark-shell) body .table-section h2,
+html:not(.rx-dark-shell) body .content-box h2{color:#282943!important}
+html:not(.rx-dark-shell) body .card p,html:not(.rx-dark-shell) body .card small,
+html:not(.rx-dark-shell) body .card span,html:not(.rx-dark-shell) body .table-section span{color:#8187a0}
+html:not(.rx-dark-shell) body .card>i,html:not(.rx-dark-shell) body .rx-mini-card>i{
+ color:#6046e8!important;background:#f0edff!important;border-radius:14px!important
+}
+html:not(.rx-dark-shell) body .dashboard-grid .card{position:relative;overflow:hidden}
+html:not(.rx-dark-shell) body .dashboard-grid .card:after{
+ content:"";position:absolute;right:-28px;top:-32px;width:104px;height:104px;border-radius:28px;
+ background:linear-gradient(145deg,rgba(96,70,232,.12),rgba(85,184,210,.08));transform:rotate(24deg);pointer-events:none
+}
+html:not(.rx-dark-shell) body button.add-btn,html:not(.rx-dark-shell) body button.primary,
+html:not(.rx-dark-shell) body .btn-primary,html:not(.rx-dark-shell) body input[type=submit]{
+ background:linear-gradient(135deg,#654bea,#5145cd)!important;color:#fff!important;border:0!important;
+ border-radius:12px!important;box-shadow:0 7px 16px rgba(89,70,211,.2)!important;font-weight:650!important
+}
+html:not(.rx-dark-shell) body button.add-btn:hover,html:not(.rx-dark-shell) body .btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+html:not(.rx-dark-shell) body button:not(.add-btn):not(.menu-toggle):not(.rx-collapse-btn button){
+ border-radius:11px
+}
+html:not(.rx-dark-shell) body input:not([type=checkbox]):not([type=radio]):not([type=file]),
+html:not(.rx-dark-shell) body select,html:not(.rx-dark-shell) body textarea{
+ background:#fbfbff!important;color:#30334d!important;border:1px solid #e2e3f2!important;border-radius:11px!important;
+ box-shadow:inset 0 1px 2px rgba(40,40,90,.025)!important
+}
+html:not(.rx-dark-shell) body input:focus,html:not(.rx-dark-shell) body select:focus,html:not(.rx-dark-shell) body textarea:focus{
+ outline:0!important;border-color:#8979ef!important;box-shadow:0 0 0 3px rgba(96,70,232,.12)!important
+}
+html:not(.rx-dark-shell) body .table-responsive{border-radius:15px;overflow:auto}
+html:not(.rx-dark-shell) body table{border-collapse:separate!important;border-spacing:0!important;background:#fff!important}
+html:not(.rx-dark-shell) body table thead th{background:#f5f4ff!important;color:#686b8a!important;border-bottom:1px solid #e9e8f7!important}
+html:not(.rx-dark-shell) body table tbody td{color:#454962!important;border-bottom:1px solid #f0f0f8!important}
+html:not(.rx-dark-shell) body table tbody tr:hover td{background:#faf9ff!important}
+html:not(.rx-dark-shell) body .modal .modal-content,html:not(.rx-dark-shell) body .modal-content{
+ background:#fff!important;color:#292b45!important;border:1px solid #e8e7f6!important;border-radius:22px!important;
+ box-shadow:0 24px 70px rgba(45,40,110,.2)!important
+}
+html:not(.rx-dark-shell) body .summary-bar{border-color:#ecebfa!important}
+html:not(.rx-dark-shell) body .badge,html:not(.rx-dark-shell) body .status-badge{border-radius:999px}
+html:not(.rx-dark-shell) body .rx-live-clock{background:#fff!important;color:#5145cd!important;border:1px solid #e8e6fb!important;box-shadow:0 6px 18px rgba(76,66,160,.08)!important}
+html.rx-dark-shell body{background:#15182a!important;color:#edf0ff!important}
+html.rx-dark-shell body .main-content{background:linear-gradient(145deg,#171a2e,#20213b)!important}
+html.rx-dark-shell body .topbar,html.rx-dark-shell body .card,html.rx-dark-shell body .rx-mini-card,
+html.rx-dark-shell body .table-section,html.rx-dark-shell body .content-box,html.rx-dark-shell body .analytics-panel,
+html.rx-dark-shell body .backup-panel,html.rx-dark-shell body .modal-content{
+ background:#222640!important;color:#eef0ff!important;border-color:#373b5d!important
+}
+html.rx-dark-shell body .page-title,html.rx-dark-shell body .card h1,html.rx-dark-shell body .card h2,html.rx-dark-shell body .card h3{color:#f5f4ff!important}
+html.rx-dark-shell body input:not([type=checkbox]):not([type=radio]):not([type=file]),html.rx-dark-shell body select,html.rx-dark-shell body textarea{background:#191d33!important;color:#f1f1ff!important;border-color:#414568!important}
+@media(max-width:767px){
+ html:not(.rx-dark-shell) body .main-content{padding:72px 14px 28px!important}
+ html:not(.rx-dark-shell) body .topbar{padding:14px 16px!important;border-radius:17px!important;margin-bottom:16px!important}
+ html:not(.rx-dark-shell) body .dashboard-grid{gap:12px!important}
+ html:not(.rx-dark-shell) body .card,html:not(.rx-dark-shell) body .rx-mini-card,
+ html:not(.rx-dark-shell) body .table-section,html:not(.rx-dark-shell) body .content-box{border-radius:18px!important}
+ html:not(.rx-dark-shell) body .table-responsive{max-width:100%;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){html body *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
