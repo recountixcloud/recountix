@@ -4,7 +4,7 @@
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://niroqvhpyrwulzwiyctl.supabase.co wss://niroqvhpyrwulzwiyctl.supabase.co; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F3F7F5">
+  <meta name="theme-color" content="#F0EFFF">
   <script>
     /* Apply saved theme before first paint (no light/dark flash). Falls back to the system setting. */
     (function () {
@@ -27,18 +27,18 @@
 
   <style>
     :root{
-      --navy-900:#083D35;
-      --navy-700:#0B5D4F;
-      --steel-600:#0F766E;
-      --dusty-400:#399889;
-      --soft-300:#A7E3D3;
-      --pale-200:#D5F2EA;
-      --pale-100:#F0FBF7;
-      --ink:#123C36;
-      --ink-soft:#58736D;
+      --navy-900:#4436B5;
+      --navy-700:#5546D6;
+      --steel-600:#6B59E8;
+      --dusty-400:#8B80E8;
+      --soft-300:#D7D1FF;
+      --pale-200:#E4E0FF;
+      --pale-100:#F7F6FF;
+      --ink:#29264B;
+      --ink-soft:#777394;
       --card:#ffffff;
-      --shadow: 0 30px 70px rgba(13,27,42,.16);
-      --shadow-sm: 0 8px 24px rgba(13,27,42,.08);
+      --shadow: 0 30px 70px rgba(65,55,145,.14);
+      --shadow-sm: 0 8px 24px rgba(65,55,145,.08);
     }
     *{ box-sizing:border-box; }
     html,body{ height:100%; }
@@ -47,9 +47,9 @@
       font-family:'Inter', system-ui, sans-serif;
       color:var(--ink);
       background:
-        radial-gradient(1100px 500px at 12% -8%, rgba(167,227,211,.62), transparent 60%),
-        radial-gradient(900px 500px at 105% 108%, rgba(15,118,110,.36), transparent 55%),
-        linear-gradient(160deg, #F0FBF7 0%, #CBEDE3 58%, #9EDCCB 100%);
+        radial-gradient(1100px 500px at 12% -8%, rgba(211,205,255,.72), transparent 60%),
+        radial-gradient(900px 500px at 105% 108%, rgba(114,99,225,.24), transparent 55%),
+        linear-gradient(160deg, #F7F6FF 0%, #EAE7FF 58%, #D9D4FF 100%);
       min-height:100vh;
       display:flex;
       align-items:center;
@@ -80,7 +80,7 @@
       overflow:hidden;
       background:linear-gradient(145deg, rgba(255,255,255,.58), rgba(255,255,255,.22));
       border-radius:24px;
-      box-shadow:0 26px 70px rgba(13,27,42,.16), inset 0 1px 0 rgba(255,255,255,1), inset 0 -1px 0 rgba(120,146,139,.24);
+      box-shadow:0 26px 70px rgba(13,27,42,.16), inset 0 1px 0 rgba(255,255,255,1), inset 0 -1px 0 rgba(125,113,190,.18);
       border:1px solid rgba(255,255,255,.86);
       -webkit-backdrop-filter:blur(32px) saturate(1.62);
       backdrop-filter:blur(32px) saturate(1.62);
