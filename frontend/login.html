@@ -3,21 +3,8 @@
 <html lang="en" class="rx-login">
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://niroqvhpyrwulzwiyctl.supabase.co wss://niroqvhpyrwulzwiyctl.supabase.co; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
-<meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F0EFFF">
-  <script>
-    /* Apply saved theme before first paint (no light/dark flash). Falls back to the system setting. */
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('recountix_theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') {
-        t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-      }
-      var h = document.documentElement;
-      h.classList.toggle('rx-dark-shell', t === 'dark');
-      h.dataset.rxTheme = t;
-    })();
-  </script>
+<meta name="theme-color" content="#F0EFFF">
+  
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -208,13 +195,11 @@
   <link rel="stylesheet" href="css/boltise-dark.css?v=sidebar-collapse-sync-20261027">
   <link rel="stylesheet" href="css/rx-design-system.css?v=ds-modal-customer-20261027">
   <link rel="stylesheet" href="css/login-theme.css?v=login-theme-3">
-  <link rel="stylesheet" href="css/rx-reference-theme.css?v=20261228-glass-1">
+  <link rel="stylesheet" href="css/rx-reference-theme.css?v=20261228-light-only-1">
 </head>
 <body class="login-page">
 
-  <button id="rxThemeToggle" type="button" class="rx-login-theme" aria-pressed="false" aria-label="Switch theme">
-    <i class="fa-solid fa-moon" aria-hidden="true"></i><span>Dark mode</span>
-  </button>
+  
 
   <div class="login-wrap">
     <div class="brand-row recountix-login-brand">
