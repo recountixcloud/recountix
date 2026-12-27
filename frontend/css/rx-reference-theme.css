@@ -1,27 +1,19 @@
 /* ==========================================================================
-   Recountix — Soft Glass / Lavender Reference UI (Image-matched)
-   Presentation-only layer. IDs, handlers, app logic untouched.
-   Loaded last so it wins over older teal/mint themes.
+   Recountix — Soft Glass / Lavender UI (light only)
+   Dark/light theme system removed. Single light presentation layer.
    ========================================================================== */
 
 :root {
   --rx-ref-bg: #f0efff;
-  --rx-ref-bg2: #e8e6ff;
   --rx-ref-surface: #ffffff;
-  --rx-ref-glass: rgba(255, 255, 255, 0.78);
   --rx-ref-ink: #1f2340;
   --rx-ref-ink-soft: #5c6280;
   --rx-ref-muted: #8a90ab;
   --rx-ref-border: #e4e2f5;
   --rx-ref-border-soft: #eeedf8;
   --rx-ref-violet: #6046e8;
-  --rx-ref-violet-2: #7b5cff;
   --rx-ref-indigo: #5145cd;
   --rx-ref-purple-grad: linear-gradient(145deg, #7b4dff 0%, #5a3de0 55%, #4a2fc8 100%);
-  --rx-ref-cyan: #55b8d2;
-  --rx-ref-green: #20b88a;
-  --rx-ref-orange: #f59e0b;
-  --rx-ref-red: #ef4444;
   --rx-ref-shadow: 0 12px 32px rgba(75, 67, 165, 0.10);
   --rx-ref-shadow-lg: 0 20px 48px rgba(75, 67, 165, 0.14);
   --rx-ref-shadow-sm: 0 6px 18px rgba(75, 67, 165, 0.08);
@@ -30,17 +22,26 @@
   --rx-ref-radius-lg: 28px;
   --rx-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --rx-font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+  color-scheme: light only;
 }
 
-/* ---------- Base canvas (light) ---------- */
-html:not(.rx-dark-shell) body {
+/* Force no dark class effects */
+html.rx-dark-shell {
+  /* if somehow present, still render light */
+}
+html.rx-dark-shell body {
+  background: var(--rx-ref-bg) !important;
+  color: var(--rx-ref-ink) !important;
+}
+
+body {
   background: var(--rx-ref-bg) !important;
   color: var(--rx-ref-ink) !important;
   font-family: var(--rx-font-family) !important;
   -webkit-font-smoothing: antialiased;
 }
 
-html:not(.rx-dark-shell) body .main-content {
+body .main-content {
   background:
     radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.95), transparent 55%),
     radial-gradient(circle at 90% 10%, rgba(123, 92, 255, 0.08), transparent 40%),
@@ -51,9 +52,9 @@ html:not(.rx-dark-shell) body .main-content {
   padding: 24px 28px 48px !important;
 }
 
-/* ---------- Topbar / header glass ---------- */
-html:not(.rx-dark-shell) body .topbar,
-html:not(.rx-dark-shell) body header.topbar {
+/* Topbar */
+body .topbar,
+body header.topbar {
   background: rgba(255, 255, 255, 0.72) !important;
   border: 1px solid rgba(255, 255, 255, 0.95) !important;
   border-radius: 20px !important;
@@ -62,15 +63,11 @@ html:not(.rx-dark-shell) body header.topbar {
   backdrop-filter: blur(20px) saturate(1.2) !important;
   padding: 16px 22px !important;
   margin-bottom: 22px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
 }
 
-html:not(.rx-dark-shell) .page-title,
-html:not(.rx-dark-shell) .topbar h1,
-html:not(.rx-dark-shell) body .topbar h1 {
+.page-title,
+.topbar h1,
+body .topbar h1 {
   color: #252744 !important;
   font-family: var(--rx-font-display) !important;
   font-weight: 700 !important;
@@ -79,16 +76,16 @@ html:not(.rx-dark-shell) body .topbar h1 {
   margin: 0 !important;
 }
 
-html:not(.rx-dark-shell) .page-subtitle,
-html:not(.rx-dark-shell) .topbar p,
-html:not(.rx-dark-shell) body .topbar p {
+.page-subtitle,
+.topbar p,
+body .topbar p {
   color: var(--rx-ref-muted) !important;
   font-size: 0.9rem !important;
   margin: 2px 0 0 !important;
 }
 
-/* ---------- Sidebar glass ---------- */
-html:not(.rx-dark-shell) .sidebar {
+/* Sidebar */
+.sidebar {
   background: rgba(255, 255, 255, 0.88) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.95) !important;
   box-shadow: 8px 0 36px rgba(74, 66, 157, 0.07) !important;
@@ -96,54 +93,47 @@ html:not(.rx-dark-shell) .sidebar {
   backdrop-filter: blur(22px) saturate(1.15) !important;
 }
 
-html:not(.rx-dark-shell) .sidebar .logo h2 {
+.sidebar .logo h2 {
   color: var(--rx-ref-indigo) !important;
   font-family: var(--rx-font-display) !important;
   font-weight: 700 !important;
 }
 
-html:not(.rx-dark-shell) .sidebar .logo p {
-  color: #8b8eaa !important;
-}
+.sidebar .logo p { color: #8b8eaa !important; }
 
-html:not(.rx-dark-shell) .sidebar .menu a {
+.sidebar .menu a {
   color: #656b87 !important;
   border-radius: 14px !important;
   transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease !important;
   font-weight: 550 !important;
 }
 
-html:not(.rx-dark-shell) .sidebar .menu a:hover,
-html:not(.rx-dark-shell) .sidebar .menu a.active {
+.sidebar .menu a:hover,
+.sidebar .menu a.active {
   background: linear-gradient(100deg, #eeeaff, #f6f4ff) !important;
   color: #5542d6 !important;
   transform: translateX(2px);
 }
 
-html:not(.rx-dark-shell) .sidebar .menu a.active i,
-html:not(.rx-dark-shell) .sidebar .menu a:hover i {
-  color: var(--rx-ref-violet) !important;
-}
+.sidebar .menu a.active i,
+.sidebar .menu a:hover i { color: var(--rx-ref-violet) !important; }
+.sidebar .menu a i { color: #9aa0bc !important; }
 
-html:not(.rx-dark-shell) .sidebar .menu a i {
-  color: #9aa0bc !important;
-}
-
-/* ---------- Cards — soft glass look ---------- */
-html:not(.rx-dark-shell) body .card,
-html:not(.rx-dark-shell) body .rx-mini-card,
-html:not(.rx-dark-shell) body .rx-risk-panel,
-html:not(.rx-dark-shell) body .rx-command-panel,
-html:not(.rx-dark-shell) body .dashboard-grid .card,
-html:not(.rx-dark-shell) body .dashboard-grid .card.blue,
-html:not(.rx-dark-shell) body .dashboard-grid .card.red,
-html:not(.rx-dark-shell) body .dashboard-grid .card.orange,
-html:not(.rx-dark-shell) body .dashboard-grid .card.green,
-html:not(.rx-dark-shell) body .panel,
-html:not(.rx-dark-shell) body .box,
-html:not(.rx-dark-shell) body .widget,
-html:not(.rx-dark-shell) body .stat-card,
-html:not(.rx-dark-shell) body .kpi-card {
+/* Cards */
+body .card,
+body .rx-mini-card,
+body .rx-risk-panel,
+body .rx-command-panel,
+body .dashboard-grid .card,
+body .dashboard-grid .card.blue,
+body .dashboard-grid .card.red,
+body .dashboard-grid .card.orange,
+body .dashboard-grid .card.green,
+body .panel,
+body .box,
+body .widget,
+body .stat-card,
+body .kpi-card {
   background: rgba(255, 255, 255, 0.82) !important;
   border: 1px solid rgba(255, 255, 255, 0.95) !important;
   border-radius: var(--rx-ref-radius) !important;
@@ -154,34 +144,31 @@ html:not(.rx-dark-shell) body .kpi-card {
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-html:not(.rx-dark-shell) body .card:hover,
-html:not(.rx-dark-shell) body .rx-mini-card:hover,
-html:not(.rx-dark-shell) body .dashboard-grid .card:hover {
+body .card:hover,
+body .rx-mini-card:hover,
+body .dashboard-grid .card:hover {
   transform: translateY(-3px);
   box-shadow: var(--rx-ref-shadow-lg) !important;
 }
 
-html:not(.rx-dark-shell) body .card h1,
-html:not(.rx-dark-shell) body .card h2,
-html:not(.rx-dark-shell) body .card h3,
-html:not(.rx-dark-shell) body .rx-mini-card strong,
-html:not(.rx-dark-shell) body .rx-panel-head h2,
-html:not(.rx-dark-shell) body .rx-risk-panel h2,
-html:not(.rx-dark-shell) body .rx-command-panel h2 {
+body .card h1,
+body .card h2,
+body .card h3,
+body .rx-mini-card strong,
+body .rx-panel-head h2,
+body .rx-risk-panel h2,
+body .rx-command-panel h2 {
   color: #252744 !important;
   font-family: var(--rx-font-display) !important;
 }
 
-html:not(.rx-dark-shell) body .card small,
-html:not(.rx-dark-shell) body .rx-mini-card small,
-html:not(.rx-dark-shell) body .rx-mini-card span {
-  color: var(--rx-ref-muted) !important;
-}
+body .card small,
+body .rx-mini-card small,
+body .rx-mini-card span { color: var(--rx-ref-muted) !important; }
 
-/* Colored accent icons on KPI cards */
-html:not(.rx-dark-shell) body .card > i,
-html:not(.rx-dark-shell) body .rx-mini-card > i,
-html:not(.rx-dark-shell) body .dashboard-grid .card > i {
+body .card > i,
+body .rx-mini-card > i,
+body .dashboard-grid .card > i {
   width: 44px !important;
   height: 44px !important;
   display: inline-flex !important;
@@ -192,61 +179,51 @@ html:not(.rx-dark-shell) body .dashboard-grid .card > i {
   margin-bottom: 10px !important;
 }
 
-html:not(.rx-dark-shell) body .card.blue > i,
-html:not(.rx-dark-shell) body .dashboard-grid .card.blue > i {
+body .card.blue > i,
+body .dashboard-grid .card.blue > i {
   background: linear-gradient(135deg, #e0e7ff, #c7d2fe) !important;
   color: #4f46e5 !important;
 }
-
-html:not(.rx-dark-shell) body .card.red > i,
-html:not(.rx-dark-shell) body .dashboard-grid .card.red > i {
+body .card.red > i,
+body .dashboard-grid .card.red > i {
   background: linear-gradient(135deg, #fee2e2, #fecaca) !important;
   color: #dc2626 !important;
 }
-
-html:not(.rx-dark-shell) body .card.orange > i,
-html:not(.rx-dark-shell) body .dashboard-grid .card.orange > i {
+body .card.orange > i,
+body .dashboard-grid .card.orange > i {
   background: linear-gradient(135deg, #ffedd5, #fed7aa) !important;
   color: #d97706 !important;
 }
-
-html:not(.rx-dark-shell) body .card.green > i,
-html:not(.rx-dark-shell) body .dashboard-grid .card.green > i {
+body .card.green > i,
+body .dashboard-grid .card.green > i {
   background: linear-gradient(135deg, #d1fae5, #a7f3d0) !important;
   color: #059669 !important;
 }
 
-/* Purple hero card (Amount Owed style) */
-html:not(.rx-dark-shell) body .card.purple,
-html:not(.rx-dark-shell) body .rx-hero-card,
-html:not(.rx-dark-shell) body .amount-owed-card {
+body .card.purple,
+body .rx-hero-card,
+body .amount-owed-card {
   background: var(--rx-ref-purple-grad) !important;
   color: #fff !important;
   border: none !important;
   box-shadow: 0 16px 40px rgba(90, 61, 224, 0.35) !important;
 }
+body .card.purple *,
+body .rx-hero-card *,
+body .amount-owed-card * { color: #fff !important; }
 
-html:not(.rx-dark-shell) body .card.purple *,
-html:not(.rx-dark-shell) body .rx-hero-card *,
-html:not(.rx-dark-shell) body .amount-owed-card * {
-  color: #fff !important;
-}
+body .rx-metric-grid,
+body .dashboard-grid,
+body .rx-risk-grid { gap: 18px !important; }
 
-/* ---------- Metric / aging grids ---------- */
-html:not(.rx-dark-shell) body .rx-metric-grid,
-html:not(.rx-dark-shell) body .dashboard-grid,
-html:not(.rx-dark-shell) body .rx-risk-grid {
-  gap: 18px !important;
-}
-
-html:not(.rx-dark-shell) body .rx-aging-row {
+body .rx-aging-row {
   border-color: var(--rx-ref-border-soft) !important;
   background: rgba(255, 255, 255, 0.5) !important;
   border-radius: 14px !important;
   padding: 12px 16px !important;
 }
 
-html:not(.rx-dark-shell) body .rx-status-pill {
+body .rx-status-pill {
   background: linear-gradient(135deg, #eeeaff, #f6f4ff) !important;
   color: var(--rx-ref-violet) !important;
   border-radius: 999px !important;
@@ -255,169 +232,127 @@ html:not(.rx-dark-shell) body .rx-status-pill {
   border: 1px solid #e0ddf5 !important;
 }
 
-html:not(.rx-dark-shell) body .rx-eyebrow {
+body .rx-eyebrow {
   color: var(--rx-ref-violet) !important;
   font-weight: 600 !important;
-  letter-spacing: 0.02em !important;
 }
 
-/* ---------- Tables ---------- */
-html:not(.rx-dark-shell) body table,
-html:not(.rx-dark-shell) body .table,
-html:not(.rx-dark-shell) body .data-table {
+/* Tables */
+body table,
+body .table,
+body .data-table {
   background: rgba(255, 255, 255, 0.85) !important;
   border-radius: var(--rx-ref-radius) !important;
   overflow: hidden !important;
   box-shadow: var(--rx-ref-shadow-sm) !important;
   border: 1px solid var(--rx-ref-border) !important;
 }
-
-html:not(.rx-dark-shell) body thead,
-html:not(.rx-dark-shell) body th {
+body thead, body th {
   background: linear-gradient(180deg, #f8f7ff, #f0effa) !important;
   color: #3d4266 !important;
   font-weight: 650 !important;
   border-bottom: 1px solid var(--rx-ref-border) !important;
 }
-
-html:not(.rx-dark-shell) body td {
+body td {
   border-bottom: 1px solid var(--rx-ref-border-soft) !important;
   color: var(--rx-ref-ink) !important;
 }
+body tr:hover td { background: rgba(240, 239, 255, 0.55) !important; }
 
-html:not(.rx-dark-shell) body tr:hover td {
-  background: rgba(240, 239, 255, 0.55) !important;
-}
-
-/* ---------- Buttons ---------- */
-html:not(.rx-dark-shell) body .btn-primary,
-html:not(.rx-dark-shell) body button.primary,
-html:not(.rx-dark-shell) body .btn.primary,
-html:not(.rx-dark-shell) body a.btn-primary {
+/* Buttons */
+body .btn-primary,
+body button.primary,
+body .btn.primary,
+body a.btn-primary {
   background: linear-gradient(135deg, #6b52f0, #5145cd) !important;
   color: #fff !important;
   border: none !important;
   border-radius: 12px !important;
   box-shadow: 0 8px 20px rgba(89, 70, 211, 0.28) !important;
   font-weight: 600 !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
-
-html:not(.rx-dark-shell) body .btn-primary:hover,
-html:not(.rx-dark-shell) body button.primary:hover {
+body .btn-primary:hover,
+body button.primary:hover {
   transform: translateY(-1px);
   box-shadow: 0 12px 26px rgba(89, 70, 211, 0.35) !important;
 }
-
-html:not(.rx-dark-shell) body .btn-secondary,
-html:not(.rx-dark-shell) body button.secondary {
+body .btn-secondary,
+body button.secondary {
   background: #fff !important;
   color: var(--rx-ref-indigo) !important;
   border: 1px solid var(--rx-ref-border) !important;
   border-radius: 12px !important;
   box-shadow: var(--rx-ref-shadow-sm) !important;
 }
-
-html:not(.rx-dark-shell) body .btn-success {
+body .btn-success {
   background: linear-gradient(135deg, #22c55e, #16a34a) !important;
   color: #fff !important;
   border: none !important;
   border-radius: 12px !important;
 }
-
-html:not(.rx-dark-shell) body .btn-danger {
+body .btn-danger {
   background: linear-gradient(135deg, #f87171, #ef4444) !important;
   color: #fff !important;
   border: none !important;
   border-radius: 12px !important;
 }
 
-/* ---------- Forms / inputs ---------- */
-html:not(.rx-dark-shell) body input,
-html:not(.rx-dark-shell) body select,
-html:not(.rx-dark-shell) body textarea {
+/* Forms */
+body input,
+body select,
+body textarea {
   background: #fafaff !important;
   border: 1px solid #e2e0f5 !important;
   border-radius: 12px !important;
   color: var(--rx-ref-ink) !important;
-  transition: border-color 0.15s, box-shadow 0.15s !important;
 }
-
-html:not(.rx-dark-shell) body input:focus,
-html:not(.rx-dark-shell) body select:focus,
-html:not(.rx-dark-shell) body textarea:focus {
+body input:focus,
+body select:focus,
+body textarea:focus {
   border-color: #8979ef !important;
   box-shadow: 0 0 0 3px rgba(96, 70, 232, 0.14) !important;
   background: #fff !important;
   outline: none !important;
 }
+body label { color: #514b79 !important; font-weight: 550 !important; }
 
-html:not(.rx-dark-shell) body label {
-  color: #514b79 !important;
-  font-weight: 550 !important;
-}
-
-/* ---------- Badges / pills ---------- */
-html:not(.rx-dark-shell) body .badge,
-html:not(.rx-dark-shell) body .pill,
-html:not(.rx-dark-shell) body .tag {
+/* Badges */
+body .badge, body .pill, body .tag {
   border-radius: 999px !important;
   font-weight: 600 !important;
   padding: 4px 12px !important;
 }
-
-html:not(.rx-dark-shell) body .badge-success,
-html:not(.rx-dark-shell) body .status-completed {
-  background: #d1fae5 !important;
-  color: #047857 !important;
+body .badge-success, body .status-completed {
+  background: #d1fae5 !important; color: #047857 !important;
 }
+body .badge-warning { background: #fef3c7 !important; color: #b45309 !important; }
+body .badge-danger { background: #fee2e2 !important; color: #b91c1c !important; }
+body .badge-info { background: #e0e7ff !important; color: #4338ca !important; }
 
-html:not(.rx-dark-shell) body .badge-warning {
-  background: #fef3c7 !important;
-  color: #b45309 !important;
-}
-
-html:not(.rx-dark-shell) body .badge-danger {
-  background: #fee2e2 !important;
-  color: #b91c1c !important;
-}
-
-html:not(.rx-dark-shell) body .badge-info {
-  background: #e0e7ff !important;
-  color: #4338ca !important;
-}
-
-/* ---------- Modals ---------- */
-html:not(.rx-dark-shell) body .modal,
-html:not(.rx-dark-shell) body .modal-content,
-html:not(.rx-dark-shell) body .rx-modal {
+/* Modals */
+body .modal, body .modal-content, body .rx-modal {
   background: rgba(255, 255, 255, 0.95) !important;
   border-radius: var(--rx-ref-radius-lg) !important;
   box-shadow: 0 24px 64px rgba(60, 50, 140, 0.2) !important;
   border: 1px solid rgba(255, 255, 255, 0.9) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  backdrop-filter: blur(16px) !important;
 }
-
-html:not(.rx-dark-shell) body .modal-header {
+body .modal-header {
   border-bottom: 1px solid var(--rx-ref-border-soft) !important;
   color: #252744 !important;
 }
 
-/* ---------- Search / filters ---------- */
-html:not(.rx-dark-shell) body .search-box,
-html:not(.rx-dark-shell) body .search-input,
-html:not(.rx-dark-shell) body input[type="search"] {
+body .search-box,
+body .search-input,
+body input[type="search"] {
   background: rgba(255, 255, 255, 0.9) !important;
   border: 1px solid var(--rx-ref-border) !important;
   border-radius: 14px !important;
   box-shadow: var(--rx-ref-shadow-sm) !important;
 }
 
-/* ---------- History / list rows ---------- */
-html:not(.rx-dark-shell) body .history-row,
-html:not(.rx-dark-shell) body .activity-item,
-html:not(.rx-dark-shell) body .list-item {
+body .history-row,
+body .activity-item,
+body .list-item {
   background: rgba(255, 255, 255, 0.75) !important;
   border: 1px solid var(--rx-ref-border-soft) !important;
   border-radius: 16px !important;
@@ -425,10 +360,9 @@ html:not(.rx-dark-shell) body .list-item {
   padding: 12px 16px !important;
 }
 
-/* ---------- Charts container ---------- */
-html:not(.rx-dark-shell) body .chart-box,
-html:not(.rx-dark-shell) body .chart-container,
-html:not(.rx-dark-shell) body .rx-chart {
+body .chart-box,
+body .chart-container,
+body .rx-chart {
   background: rgba(255, 255, 255, 0.8) !important;
   border-radius: var(--rx-ref-radius) !important;
   border: 1px solid var(--rx-ref-border) !important;
@@ -436,73 +370,15 @@ html:not(.rx-dark-shell) body .rx-chart {
   padding: 18px !important;
 }
 
-/* ---------- Override residual mint/green theme ---------- */
-html:not(.rx-dark-shell) body .sidebar {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.95) !important;
+/* Hide any leftover theme toggle */
+#rxThemeToggle,
+.rx-theme-toggle,
+button.rx-login-theme {
+  display: none !important;
 }
 
-html:not(.rx-dark-shell) body .sidebar .logo h2,
-html:not(.rx-dark-shell) body .sidebar .logo p {
-  color: var(--rx-ref-indigo) !important;
-}
-
-html:not(.rx-dark-shell) body .sidebar .menu a {
-  color: #656b87 !important;
-}
-
-html:not(.rx-dark-shell) body .sidebar .menu a:hover,
-html:not(.rx-dark-shell) body .sidebar .menu a.active {
-  background: linear-gradient(100deg, #eeeaff, #f6f4ff) !important;
-  color: #5542d6 !important;
-}
-
-html:not(.rx-dark-shell) body .card,
-html:not(.rx-dark-shell) body .rx-mini-card,
-html:not(.rx-dark-shell) body .rx-risk-panel,
-html:not(.rx-dark-shell) body .rx-command-panel {
-  border-color: rgba(255, 255, 255, 0.95) !important;
-}
-
-/* ---------- Dark shell ---------- */
-html.rx-dark-shell body {
-  background: #171a2e !important;
-  color: #f1efff !important;
-}
-
-html.rx-dark-shell body .main-content {
-  background:
-    radial-gradient(ellipse at 20% 0%, rgba(96, 70, 232, 0.12), transparent 50%),
-    linear-gradient(160deg, #171a2e, #1e2140) !important;
-}
-
-html.rx-dark-shell body .card,
-html.rx-dark-shell body .rx-mini-card,
-html.rx-dark-shell body .rx-risk-panel,
-html.rx-dark-shell body .topbar {
-  background: rgba(34, 38, 64, 0.9) !important;
-  border-color: #373b5d !important;
-  color: #f1efff !important;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3) !important;
-}
-
-html.rx-dark-shell body .sidebar {
-  background: rgba(28, 31, 52, 0.95) !important;
-  border-color: #373b5d !important;
-}
-
-html.rx-dark-shell body .sidebar .menu a {
-  color: #b0b1ca !important;
-}
-
-html.rx-dark-shell body .sidebar .menu a.active,
-html.rx-dark-shell body .sidebar .menu a:hover {
-  background: rgba(96, 70, 232, 0.2) !important;
-  color: #c4b5fd !important;
-}
-
-/* ---------- Login page ---------- */
-html body.login-page {
+/* Login */
+body.login-page {
   background:
     radial-gradient(ellipse at 15% 10%, rgba(123, 92, 255, 0.18), transparent 45%),
     radial-gradient(ellipse at 85% 80%, rgba(85, 184, 210, 0.12), transparent 40%),
@@ -513,8 +389,7 @@ html body.login-page {
   justify-content: center !important;
   font-family: var(--rx-font-family) !important;
 }
-
-html body.login-page .card {
+body.login-page .card {
   background: rgba(255, 255, 255, 0.9) !important;
   border: 1px solid rgba(255, 255, 255, 0.98) !important;
   border-radius: 28px !important;
@@ -525,23 +400,14 @@ html body.login-page .card {
   max-width: 420px !important;
   width: 100% !important;
 }
-
-html body.login-page h1.title {
+body.login-page h1.title {
   color: #252744 !important;
   font-family: var(--rx-font-display) !important;
   font-weight: 750 !important;
 }
-
-html body.login-page p.subtitle {
-  color: #8589a4 !important;
-}
-
-html body.login-page label {
-  color: #514b79 !important;
-  font-size: 13px !important;
-}
-
-html body.login-page .field-wrap input {
+body.login-page p.subtitle { color: #8589a4 !important; }
+body.login-page label { color: #514b79 !important; font-size: 13px !important; }
+body.login-page .field-wrap input {
   height: 48px !important;
   border: 1px solid #e2e0f5 !important;
   border-radius: 12px !important;
@@ -550,14 +416,12 @@ html body.login-page .field-wrap input {
   font-size: 14.5px !important;
   padding: 0 14px !important;
 }
-
-html body.login-page .field-wrap input:focus {
+body.login-page .field-wrap input:focus {
   border-color: #8979ef !important;
   box-shadow: 0 0 0 3px rgba(96, 70, 232, 0.14) !important;
   background: #fff !important;
 }
-
-html body.login-page .btn-primary {
+body.login-page .btn-primary {
   height: 48px !important;
   border: 0 !important;
   border-radius: 12px !important;
@@ -568,90 +432,20 @@ html body.login-page .btn-primary {
   box-shadow: 0 10px 24px rgba(89, 70, 211, 0.28) !important;
   width: 100% !important;
 }
+body.login-page .forgot-link { color: var(--rx-ref-violet) !important; }
+body.login-page .secure-note,
+body.login-page .footer-note { color: #8585a1 !important; }
 
-html body.login-page .btn-primary:hover {
-  box-shadow: 0 14px 28px rgba(89, 70, 211, 0.34) !important;
-  transform: translateY(-1px);
-}
-
-html body.login-page .forgot-link {
-  color: var(--rx-ref-violet) !important;
-}
-
-html body.login-page .secure-note,
-html body.login-page .footer-note {
-  color: #8585a1 !important;
-}
-
-html.rx-dark-shell body.login-page {
-  background:
-    radial-gradient(ellipse at 12% 8%, rgba(96, 70, 232, 0.22), transparent 42%),
-    linear-gradient(145deg, #171a2e, #20213b) !important;
-  color: #f1efff !important;
-}
-
-html.rx-dark-shell body.login-page .card {
-  background: #222640 !important;
-  border-color: #373b5d !important;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32) !important;
-}
-
-html.rx-dark-shell body.login-page h1.title,
-html.rx-dark-shell body.login-page label {
-  color: #f1efff !important;
-}
-
-html.rx-dark-shell body.login-page p.subtitle,
-html.rx-dark-shell body.login-page .secure-note,
-html.rx-dark-shell body.login-page .footer-note {
-  color: #b0b1ca !important;
-}
-
-html.rx-dark-shell body.login-page .field-wrap input {
-  background: #191d33 !important;
-  border-color: #414568 !important;
-  color: #f1efff !important;
-}
-
-/* ---------- Mobile ---------- */
 @media (max-width: 880px) {
-  html:not(.rx-dark-shell) body .main-content {
-    padding: 72px 14px 32px !important;
-  }
-
-  html:not(.rx-dark-shell) body .topbar {
-    border-radius: 16px !important;
-    padding: 14px 16px !important;
-  }
-
-  html:not(.rx-dark-shell) body .card,
-  html:not(.rx-dark-shell) body .rx-mini-card,
-  html:not(.rx-dark-shell) body .rx-risk-panel {
-    border-radius: 18px !important;
-  }
+  body .main-content { padding: 72px 14px 32px !important; }
+  body .topbar { border-radius: 16px !important; padding: 14px 16px !important; }
+  body .card, body .rx-mini-card, body .rx-risk-panel { border-radius: 18px !important; }
 }
-
 @media (max-width: 760px) {
-  html body.login-page {
-    padding: 18px !important;
-  }
-
-  html body.login-page .card {
-    padding: 28px 20px 24px !important;
-    border-radius: 22px !important;
-  }
+  body.login-page { padding: 18px !important; }
+  body.login-page .card { padding: 28px 20px 24px !important; border-radius: 22px !important; }
 }
-
-/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  html:not(.rx-dark-shell) body .card,
-  html:not(.rx-dark-shell) body .rx-mini-card,
-  html:not(.rx-dark-shell) body .btn-primary {
-    transition: none !important;
-  }
-
-  html:not(.rx-dark-shell) body .card:hover,
-  html:not(.rx-dark-shell) body .rx-mini-card:hover {
-    transform: none !important;
-  }
+  body .card, body .rx-mini-card, body .btn-primary { transition: none !important; }
+  body .card:hover, body .rx-mini-card:hover { transform: none !important; }
 }
