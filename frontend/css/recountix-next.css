@@ -1,0 +1,138 @@
+/* Recountix Next — unified premium light interface
+   Visual foundation for the full frontend rebuild.
+   Keeps existing HTML IDs, data hooks and JavaScript behavior intact. */
+:root{
+  color-scheme:light;
+  --rx-bg:#f0efff;
+  --rx-bg-2:#e9e8fb;
+  --rx-surface:#ffffff;
+  --rx-surface-soft:rgba(255,255,255,.82);
+  --rx-ink:#20223b;
+  --rx-muted:#777b98;
+  --rx-line:#e7e6f5;
+  --rx-primary:#6448e8;
+  --rx-primary-2:#805cf2;
+  --rx-cyan:#55b8d5;
+  --rx-green:#20b987;
+  --rx-red:#e56b82;
+  --rx-amber:#e8a34d;
+  --rx-radius:22px;
+  --rx-shadow:0 12px 30px rgba(76,68,157,.10);
+  --rx-shadow-hover:0 18px 38px rgba(76,68,157,.16);
+  --rx-font:Inter,Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--rx-bg);scroll-behavior:smooth}
+body{
+  min-height:100vh;margin:0;color:var(--rx-ink);font-family:var(--rx-font);
+  background:
+    radial-gradient(ellipse at 85% 4%,rgba(137,119,255,.13),transparent 34%),
+    radial-gradient(ellipse at 5% 85%,rgba(93,190,218,.10),transparent 32%),
+    linear-gradient(135deg,#f7f6ff 0%,#efeeff 54%,#e9e9fb 100%);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--rx-primary);text-decoration:none}
+button,input,select,textarea{font:inherit}
+button,.btn,a.btn{border-radius:12px;transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:hover,.btn:hover,a.btn:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(100,72,232,.22);outline-offset:2px}
+.wrapper{min-height:100vh}
+.sidebar{
+  background:rgba(255,255,255,.88)!important;color:var(--rx-ink)!important;
+  border:1px solid rgba(255,255,255,.95)!important;border-radius:0 28px 28px 0;
+  box-shadow:8px 0 34px rgba(76,68,157,.08)!important;backdrop-filter:blur(18px);
+}
+.sidebar .logo{padding:26px 20px 22px}
+.sidebar .logo h2{color:var(--rx-primary)!important;font-weight:800;letter-spacing:-.6px}
+.sidebar .logo p{color:var(--rx-muted)!important}
+.sidebar .menu{padding:8px 12px}
+.sidebar .menu a{
+  min-height:46px;margin:5px 0;padding:11px 14px;border-radius:14px!important;
+  color:#666b89!important;font-weight:600;transition:all .18s ease;
+}
+.sidebar .menu a i{width:22px;text-align:center;color:#8588a6!important}
+.sidebar .menu a:hover{background:#f1efff!important;color:var(--rx-primary)!important}
+.sidebar .menu a.active{
+  color:var(--rx-primary)!important;background:linear-gradient(100deg,#eeeaff,#f8f7ff)!important;
+  box-shadow:inset 3px 0 0 var(--rx-primary),0 5px 14px rgba(100,72,232,.07)!important;
+}
+.sidebar .menu a.active i{color:var(--rx-primary)!important}
+.main-content{
+  min-width:0;background:transparent!important;padding:26px 30px 34px!important;
+}
+.topbar{
+  min-height:76px;margin-bottom:24px;padding:16px 22px!important;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:rgba(255,255,255,.78)!important;border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:20px!important;box-shadow:0 8px 24px rgba(76,68,157,.07)!important;
+  backdrop-filter:blur(16px);
+}
+.page-title{margin:0;color:var(--rx-ink)!important;font-size:clamp(22px,2vw,30px)!important;font-weight:800!important;letter-spacing:-.8px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 22px}
+.dashboard-grid .card{
+  position:relative;min-width:0;min-height:160px;padding:22px!important;overflow:hidden;
+  border:1px solid rgba(255,255,255,.96)!important;border-radius:22px!important;
+  background:rgba(255,255,255,.91)!important;color:var(--rx-ink)!important;
+  box-shadow:var(--rx-shadow)!important;transition:transform .2s ease,box-shadow .2s ease;
+}
+.dashboard-grid .card:hover,.rx-mini-card:hover,.analytics-panel:hover{transform:translateY(-3px);box-shadow:var(--rx-shadow-hover)!important}
+.dashboard-grid .card:after{content:"";position:absolute;right:-28px;top:20px;width:78px;height:110px;border-radius:28px;background:linear-gradient(180deg,rgba(100,72,232,.14),rgba(100,72,232,0));transform:rotate(18deg);pointer-events:none}
+.dashboard-grid .card.blue,.dashboard-grid .card.red,.dashboard-grid .card.orange,.dashboard-grid .card.green{border-top:3px solid var(--rx-primary)!important}
+.dashboard-grid .card.red{border-top-color:var(--rx-red)!important}
+.dashboard-grid .card.orange{border-top-color:var(--rx-amber)!important}
+.dashboard-grid .card.green{border-top-color:var(--rx-green)!important}
+.dashboard-grid .card>i{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#f0edff;color:var(--rx-primary)!important;font-size:18px}
+.dashboard-grid .card h3{margin:15px 0 7px;color:var(--rx-muted)!important;font-size:13px;font-weight:650}
+.dashboard-grid .card h1{margin:0;color:var(--rx-ink)!important;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.8px}
+.dashboard-grid .card small{display:block;margin-top:7px;color:#9699b0!important;font-size:11px}
+.rx-metric-grid,.rx-risk-grid{gap:16px!important;margin:0 0 20px}
+.rx-mini-card,.rx-risk-panel,.rx-command-panel,.analytics-panel,.vo-command-strip,.rx-roadmap-panel,.rx-nav-card,.content-box,.settings-card,.section-card,.table-section{
+  border:1px solid rgba(255,255,255,.96)!important;border-radius:var(--rx-radius)!important;
+  background:var(--rx-surface-soft)!important;box-shadow:var(--rx-shadow)!important;
+  backdrop-filter:blur(14px);color:var(--rx-ink)!important;
+}
+.rx-mini-card{padding:20px!important}
+.rx-mini-card span,.rx-eyebrow,.eyebrow{color:var(--rx-muted)!important;font-weight:650}
+.rx-mini-card strong{display:block;margin:8px 0;color:var(--rx-ink)!important;font-size:25px;font-weight:800}
+.rx-panel-head h2,.analytics-head h2{color:var(--rx-ink)!important;font-weight:800;letter-spacing:-.4px}
+.rx-panel-head p,.analytics-head p{color:var(--rx-muted)!important}
+.rx-aging-row{border-color:var(--rx-line)!important}
+.analytics-panel{padding:22px!important}
+.chart-wrap{min-height:240px}
+.vo-command-strip,.rx-roadmap-panel{padding:22px!important}
+.vo-command-btn,.rx-module-card{border:1px solid var(--rx-line)!important;border-radius:16px!important;background:#fff!important;color:var(--rx-ink)!important}
+.rx-nav-card{padding:18px!important}
+input,select,textarea,.form-control{
+  min-height:42px;border:1px solid #deddf0!important;border-radius:12px!important;
+  background:#fff!important;color:var(--rx-ink)!important;box-shadow:0 2px 5px rgba(50,45,110,.025)!important;
+}
+input::placeholder,textarea::placeholder{color:#a2a4b8!important}
+label{color:#555a78;font-weight:650}
+button[type=submit],.btn-primary,.primary-btn,.btn-success{
+  background:linear-gradient(135deg,#7053ed,#8b67f3)!important;color:#fff!important;
+  border:0!important;box-shadow:0 7px 16px rgba(100,72,232,.20)!important;font-weight:700;
+}
+table{border-collapse:separate;border-spacing:0;width:100%;color:var(--rx-ink)}
+thead th{background:#f4f2ff!important;color:#686b89!important;font-size:12px;font-weight:750}
+th,td{border-color:var(--rx-line)!important;padding:13px 14px}
+tbody tr:hover{background:#f8f7ff!important}
+.modal-content,.modal-card,.dialog,.dropdown-menu{
+  border:1px solid rgba(255,255,255,.98)!important;border-radius:20px!important;
+  background:#fff!important;color:var(--rx-ink)!important;box-shadow:0 24px 70px rgba(48,42,115,.18)!important;
+}
+.badge,.status-badge{border-radius:999px}
+.footer{color:#9699b0!important}
+.menu-toggle{border:0!important;border-radius:13px!important;background:var(--rx-primary)!important;color:#fff!important;box-shadow:0 8px 20px rgba(100,72,232,.24)}
+@media(max-width:1100px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main-content{padding:22px!important}}
+@media(max-width:767px){
+ .main-content{padding:72px 13px 24px!important}
+ .topbar{min-height:62px;padding:13px 15px!important;margin-bottom:16px}
+ .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .dashboard-grid .card{min-height:138px;padding:15px!important;border-radius:18px!important}
+ .dashboard-grid .card h1{font-size:23px}
+ .dashboard-grid .card h3{font-size:11px}
+ .rx-metric-grid,.rx-risk-grid{grid-template-columns:1fr!important;gap:12px!important}
+ .analytics-panel,.rx-risk-panel,.rx-command-panel,.vo-command-strip,.rx-roadmap-panel{padding:16px!important}
+ .chart-wrap{min-height:210px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
