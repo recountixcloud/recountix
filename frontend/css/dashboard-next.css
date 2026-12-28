@@ -1,0 +1,81 @@
+/* Recountix Next — dashboard composition */
+body .main-content{max-width:1600px;margin-inline:auto}
+body .topbar{position:relative;overflow:hidden}
+body .topbar:after{content:"";position:absolute;right:0;top:0;width:220px;height:100%;background:linear-gradient(110deg,transparent,rgba(121,99,244,.07));pointer-events:none}
+body .dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+body .dashboard-grid .card{display:flex;flex-direction:column;justify-content:flex-start;min-height:174px;padding:22px 23px!important}
+body .dashboard-grid .card>i{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:#f0edff;color:#6b50e9!important}
+body .dashboard-grid .card.red>i{background:#fff0f3;color:#df6b83!important}
+body .dashboard-grid .card.orange>i{background:#fff6e9;color:#d99a43!important}
+body .dashboard-grid .card.green>i{background:#eafaf4;color:#20ae83!important}
+body .dashboard-grid .card h3{margin:14px 0 5px;font-size:13px;letter-spacing:.1px}
+body .dashboard-grid .card h1{font-size:clamp(24px,2.2vw,31px);line-height:1.15;overflow-wrap:anywhere}
+body .dashboard-grid .card small{font-size:11px}
+body .rx-metric-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px!important}
+body .rx-mini-card{position:relative;overflow:hidden;min-height:120px;padding:19px 20px!important}
+body .rx-mini-card:after{content:"";position:absolute;right:-25px;bottom:-35px;width:92px;height:92px;border-radius:50%;background:rgba(113,91,235,.06)}
+body .rx-mini-card strong{font-size:clamp(20px,1.9vw,26px);letter-spacing:-.6px}
+body .rx-risk-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch}
+body .rx-risk-panel,body .rx-command-panel{padding:23px!important}
+body .rx-aging-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:13px 0!important;border-bottom:1px solid #eeedf7}
+body .rx-aging-row:last-child{border-bottom:0}
+body .rx-aging-row>div b{font-size:13px}
+body .rx-aging-row>small{font-size:11px;color:#8588a2}
+body .rx-aging-row> b{font-size:13px;color:#333653}
+body .rx-cashflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+body .rx-cashflow-grid .rx-mini-card{min-height:95px;padding:14px!important;border-radius:16px!important;background:#f8f7ff!important;box-shadow:none!important}
+body .rx-cashflow-grid .rx-mini-card strong{font-size:18px}
+body .dashboard-analytics{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:18px;margin:20px 0}
+body .analytics-panel{min-width:0;min-height:340px;padding:22px!important}
+body .analytics-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+body .analytics-head h2{margin:6px 0;font-size:19px}
+body .analytics-head p{margin:0;font-size:12px}
+body .analytics-head>i{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:#f0edff;color:#6b50e9}
+body .chart-wrap{height:245px;min-height:245px;margin-top:18px}
+body .doughnut-wrap{height:245px;display:flex;justify-content:center}
+body .vo-command-strip{margin:20px 0;padding:22px!important}
+body .vo-command-title{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
+body .vo-command-title>span{font-size:11px;font-weight:800;letter-spacing:1px;color:#765ee6}
+body .vo-command-title>strong{font-size:19px;color:#292b47}
+body .vo-command-title>small{font-size:12px;color:#8588a2}
+body .vo-command-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+body .vo-command-btn{display:flex;align-items:center;gap:12px;padding:15px!important;min-width:0;border-radius:16px!important;background:#faf9ff!important;border:1px solid #eeecfa!important}
+body .vo-command-btn>i{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:13px;background:#eeeaff;color:#6b50e9}
+body .vo-command-btn b{display:block;color:#333653;font-size:12px}
+body .vo-command-btn small{display:block;color:#8c8ea7;font-size:10px;margin-top:3px}
+body .rx-roadmap-panel{margin:20px 0;padding:23px!important}
+body .rx-roadmap-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+body .rx-module-card{padding:16px!important;min-width:0}
+body .rx-module-card>i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#f0edff;color:#7055eb;margin-bottom:10px}
+body .rx-module-card>b{font-size:13px}
+body .rx-module-card>p{font-size:11px;line-height:1.55;color:#8588a2}
+body .rx-dashboard-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}
+body .rx-nav-card{display:flex;align-items:center;gap:12px;padding:17px!important}
+body .rx-nav-card>i:first-child{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#f0edff;color:#6b50e9}
+body .rx-nav-card>span{flex:1;min-width:0}
+body .rx-nav-card b{display:block;color:#333653;font-size:13px}
+body .rx-nav-card small{display:block;color:#8c8ea7;font-size:11px;margin-top:3px}
+body .footer{padding:20px 4px;text-align:center;font-size:11px}
+@media(max-width:1100px){
+ body .rx-roadmap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body .vo-command-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .dashboard-analytics{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+}
+@media(max-width:760px){
+ body .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ body .rx-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .rx-risk-grid,body .dashboard-analytics{grid-template-columns:minmax(0,1fr)}
+ body .analytics-panel{min-height:300px}
+ body .rx-roadmap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .rx-dashboard-nav{grid-template-columns:1fr}
+ body .rx-cashflow-grid{gap:7px}
+ body .rx-cashflow-grid .rx-mini-card{padding:11px!important}
+ body .rx-cashflow-grid .rx-mini-card strong{font-size:15px}
+ body .rx-aging-row{grid-template-columns:minmax(0,1fr) auto;row-gap:3px}
+ body .rx-aging-row>b{grid-column:2;grid-row:1}
+}
+@media(max-width:420px){
+ body .rx-roadmap-grid{grid-template-columns:1fr}
+ body .vo-command-grid{grid-template-columns:1fr}
+ body .dashboard-grid .card{min-height:142px}
+}
