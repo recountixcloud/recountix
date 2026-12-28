@@ -449,3 +449,71 @@ body.login-page .footer-note { color: #8585a1 !important; }
   body .card, body .rx-mini-card, body .btn-primary { transition: none !important; }
   body .card:hover, body .rx-mini-card:hover { transform: none !important; }
 }
+
+/* ==========================================================================
+   Recountix — unified reference refresh
+   Visual-only layer: preserves existing module markup, IDs and interactions.
+   ========================================================================== */
+:root {
+  --rx-ref-bg: #f1f0ff;
+  --rx-ref-surface: rgba(255,255,255,.88);
+  --rx-ref-border: #e5e3f6;
+  --rx-ref-shadow: 0 14px 34px rgba(78, 73, 160, .11);
+  --rx-ref-shadow-lg: 0 22px 46px rgba(78, 73, 160, .16);
+}
+html, body { min-height:100%; }
+body { background:#f1f0ff !important; }
+body .main-content {
+  background:
+    radial-gradient(ellipse at 52% 0%, rgba(255,255,255,.98), transparent 48%),
+    radial-gradient(circle at 92% 18%, rgba(114,91,239,.10), transparent 34%),
+    radial-gradient(circle at 12% 78%, rgba(87,180,220,.09), transparent 36%),
+    linear-gradient(145deg,#f5f4ff 0%,#eeedff 52%,#e9e8fc 100%) !important;
+}
+body .topbar {
+  min-height:68px;
+  border:1px solid rgba(255,255,255,.96) !important;
+  box-shadow:0 8px 24px rgba(75,67,165,.08) !important;
+}
+body .sidebar {
+  background:rgba(255,255,255,.91) !important;
+  border:1px solid rgba(255,255,255,.98) !important;
+  box-shadow:8px 0 34px rgba(74,66,157,.08) !important;
+}
+body .sidebar .menu a { min-height:44px; }
+body .sidebar .menu a.active {
+  box-shadow:inset 3px 0 0 #7056ed, 0 5px 14px rgba(96,70,232,.08) !important;
+}
+body .dashboard-grid .card,
+body .rx-mini-card,
+body .rx-risk-panel,
+body .rx-command-panel,
+body .analytics-panel,
+body .vo-command-strip,
+body .rx-roadmap-panel,
+body .content-box,
+body .table-section,
+body .settings-card,
+body .section-card {
+  border:1px solid rgba(255,255,255,.96) !important;
+  box-shadow:var(--rx-ref-shadow) !important;
+  border-radius:22px !important;
+}
+body .dashboard-grid .card { min-height:168px; }
+body .analytics-panel { background:rgba(255,255,255,.78) !important; }
+body .analytics-head,
+body .rx-panel-head { color:var(--rx-ref-ink) !important; }
+body button, body .btn, body a.btn {
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+body button:focus-visible, body a:focus-visible, body input:focus-visible,
+body select:focus-visible, body textarea:focus-visible {
+  outline:3px solid rgba(105,82,230,.24) !important;
+  outline-offset:2px !important;
+}
+body .table-responsive, body .table-wrap { border-radius:20px; }
+@media (max-width: 760px) {
+  body .main-content { padding:72px 12px 28px !important; }
+  body .dashboard-grid .card { min-height:140px; }
+  body .rx-risk-grid, body .rx-metric-grid { gap:12px !important; }
+}
